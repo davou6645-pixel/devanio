@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Lou · Coiffure et couleur (site de démonstration)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration réalisé par Devanio : un salon de coiffure imaginaire avec la réservation en ligne.">
+<meta name="theme-color" content="#7D4E57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 64V30a24 24 0 0 1 48 0v34z' fill='%237D4E57'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Fraunces";src:url("polices/fraunces.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("polices/fraunces-italique.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Bricolage";src:url("../../polices/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--prune:#7D4E57;--prune-fonce:#5E3740;--creme:#FBF6EE;--rose:#EFD9D1;--encre:#3A2F2A;--doux:#7A6A62;--trait:#E6D8CC;--blanc:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Bricolage",system-ui,sans-serif;background:var(--creme);color:var(--encre);font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--prune);outline-offset:3px;border-radius:6px}
+.conteneur{width:min(100% - 2.5rem,64rem);margin-inline:auto}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;color:var(--encre);font-variation-settings:"opsz" 120}
+h2{font-size:clamp(2rem,6vw,2.8rem)}
+h2 em,h1 em{font-style:italic;color:var(--prune)}
+
+/* bandeau de démonstration */
+.demo{background:#FFC83D;color:#111827;font-size:.88rem;text-align:center;padding:.5rem 1rem;line-height:1.4}
+.demo a{font-weight:650}
+
+/* en-tête */
+.haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.logo{font-family:"Fraunces",serif;font-style:italic;font-size:1.7rem;font-weight:500;text-decoration:none;color:var(--prune)}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--prune);color:var(--blanc);border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:600;text-decoration:none;transition:background .15s}
+.bouton:hover{background:var(--prune-fonce)}
+.bouton.clair{background:transparent;color:var(--prune);box-shadow:inset 0 0 0 2px var(--prune)}
+.bouton.clair:hover{background:var(--rose)}
+.bouton.petit{padding:.6rem 1.1rem;font-size:.95rem}
+
+/* accueil : le miroir en arche */
+.accueil{display:grid;gap:2.5rem;align-items:center;padding:2rem 0 4rem}
+@media (min-width:820px){.accueil{grid-template-columns:1.15fr .85fr;padding:3rem 0 5rem}}
+.accueil h1{font-size:clamp(2.6rem,8.5vw,4.4rem);font-weight:400;letter-spacing:-.01em}
+.accueil p{margin-top:1.1rem;max-width:40ch;color:var(--doux);font-size:1.12rem}
+.accueil .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.miroir{justify-self:center;width:min(70%,18rem);aspect-ratio:3/4.2;border-radius:999px 999px 1.2rem 1.2rem;background:
+  radial-gradient(120% 70% at 30% 20%,rgba(255,255,255,.55),transparent 60%),linear-gradient(160deg,#F3E2DA,#E2C2B7);
+  border:10px solid var(--prune);box-shadow:0 0 0 2px var(--creme),0 0 0 4px var(--prune),0 30px 50px -25px rgba(94,55,64,.6);
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1.4rem;text-align:center;position:relative}
+.miroir::before{content:"";position:absolute;top:14%;left:22%;width:18%;height:38%;border-radius:999px;background:rgba(255,255,255,.35);transform:rotate(18deg)}
+.etat{background:var(--blanc);border-radius:999px;padding:.55rem 1rem;font-size:.92rem;font-weight:600;display:inline-flex;gap:.5rem;align-items:center;box-shadow:0 6px 14px -8px rgba(58,47,42,.5)}
+.etat i{width:.6rem;height:.6rem;border-radius:50%;background:#2E9E5B}
+.etat.ferme i{background:#C9564B}
+.miroir small{display:block;margin-top:.6rem;font-size:.85rem;color:var(--prune-fonce)}
+
+section{padding:clamp(3.5rem,9vw,5.5rem) 0}
+.intro{color:var(--doux);margin-top:.8rem;max-width:52ch}
+
+/* prestations */
+.carte{display:grid;gap:2.2rem;margin-top:2.4rem}
+@media (min-width:820px){.carte{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+.carte h3{font-size:1.45rem;font-style:italic;color:var(--prune);padding-bottom:.6rem;border-bottom:2px solid var(--prune)}
+.presta{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;padding:.85rem 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.presta b{font-weight:600}
+.presta .prix{font-family:"Fraunces",serif;font-size:1.2rem;font-weight:600}
+.presta small{color:var(--doux);font-size:.88rem}
+.presta button{justify-self:end;background:none;border:0;color:var(--prune);font-weight:650;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem 0}
+
+/* réservation */
+.reserver{background:var(--prune);color:var(--creme)}
+.reserver h2{color:var(--blanc)}
+.reserver .intro{color:#E7CFD3}
+.boite{margin-top:2rem;background:var(--blanc);color:var(--encre);border-radius:1.4rem;padding:clamp(1.2rem,4vw,2rem);max-width:44rem;box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
+.etape{padding:1.1rem 0;border-bottom:1px solid var(--trait)}
+.etape:first-child{padding-top:0}
+.etape:last-child{border-bottom:0;padding-bottom:0}
+.etape-titre{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700;font-size:1.02rem}
+.etape-titre span{font-weight:500;color:var(--doux);font-size:.92rem}
+.etape.inactive{opacity:.45}
+.changer{background:none;border:0;color:var(--prune);font-weight:650;font-size:.92rem;text-decoration:underline;text-underline-offset:3px}
+span.puce{display:inline-block}
+span.puce[aria-pressed="true"]{background:var(--prune);border-color:var(--prune);color:var(--blanc)}
+.etape.inactive .choix,.etape.inactive form{display:none}
+.choix{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.puce{border:1.5px solid var(--trait);background:var(--blanc);border-radius:.9rem;padding:.55rem .85rem;text-align:left;line-height:1.25;transition:border-color .15s,background .15s}
+.puce:hover{border-color:var(--prune)}
+.puce[aria-pressed="true"]{background:var(--prune);border-color:var(--prune);color:var(--blanc)}
+.puce small{display:block;font-size:.78rem;opacity:.75}
+.jours{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scroll-snap-type:x mandatory}
+.jours .puce{flex:none;text-align:center;min-width:4.4rem;scroll-snap-align:start}
+.jours .puce b{display:block;font-family:"Fraunces",serif;font-size:1.35rem;font-weight:600;line-height:1.1}
+.heures .puce{border-radius:999px;padding:.45rem .9rem}
+.vide{color:var(--doux);font-size:.95rem;margin-top:.7rem}
+form{margin-top:.8rem;display:grid;gap:.8rem}
+label{font-size:.92rem;font-weight:600}
+input{display:block;width:100%;margin-top:.3rem;font:inherit;padding:.75rem .9rem;border:1.5px solid var(--trait);border-radius:.8rem;background:var(--creme)}
+input:focus{outline:none;border-color:var(--prune)}
+.note{font-size:.82rem;color:var(--doux)}
+.recap{background:var(--creme);border-radius:.9rem;padding:.8rem 1rem;font-size:.95rem}
+.confirme{text-align:center;padding:1rem 0}
+.confirme .coche{width:3.4rem;height:3.4rem;margin:0 auto 1rem;border-radius:50%;background:var(--prune);color:var(--blanc);display:grid;place-items:center;font-size:1.6rem}
+.confirme h3{font-size:1.8rem}
+.confirme p{color:var(--doux);margin-top:.5rem}
+.confirme .actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+
+/* infos */
+.infos{display:grid;gap:2.5rem}
+@media (min-width:820px){.infos{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;margin-top:1.4rem}
+td{padding:.6rem 0;border-bottom:1px solid var(--trait)}
+td:last-child{text-align:right}
+tr.aujourdhui td{font-weight:700;color:var(--prune)}
+.plan{margin-top:1.4rem;aspect-ratio:4/3;border-radius:1.2rem;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 30%,#fff 30% 34%,transparent 34%),linear-gradient(35deg,transparent 60%,#fff 60% 63%,transparent 63%),#E9E2D6;
+  display:grid;place-items:center;text-align:center;color:var(--doux);font-size:.92rem;padding:1rem;position:relative}
+.plan::after{content:"";position:absolute;left:50%;top:32%;width:1.6rem;height:1.6rem;margin:-1.6rem 0 0 -.8rem;background:var(--prune);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.plan span{background:rgba(255,253,249,.92);padding:.5rem .8rem;border-radius:.6rem;margin-top:5rem}
+.contacts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+
+footer{background:var(--encre);color:#CDBFB6;padding:2.2rem 0;font-size:.9rem}
+footer .conteneur{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer a{color:#fff}
+
+/* notification côté salon */
+.notif{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,150%);width:min(100% - 1.5rem,24rem);background:#fff;color:#111827;border-radius:1.1rem;padding:.9rem 1rem;
+  box-shadow:0 20px 40px -12px rgba(0,0,0,.45);display:flex;gap:.8rem;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:20}
+.notif.visible{transform:translate(-50%,0)}
+.notif i{flex:none;width:2.3rem;height:2.3rem;border-radius:.6rem;background:var(--prune);color:#fff;display:grid;place-items:center;font-style:normal;font-family:"Fraunces",serif;font-style:italic}
+.notif small{display:block;color:#6B7280;font-size:.78rem}
+.notif b{display:block;font-size:.95rem}
+.notif p{font-size:.9rem}
+.notif a{font-weight:650;color:var(--prune);font-size:.9rem}
+.notif button{margin-left:auto;background:none;border:0;font-size:1.3rem;line-height:1;color:#6B7280;padding:0 .2rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.notif{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration réalisé par Devanio. Ce salon n'existe pas. <a href="../../">Retour à Devanio</a></div>
+
+<header class="conteneur haut">
+  <a class="logo" href="#">Atelier Lou</a>
+  <a class="bouton petit" href="#reserver">Réserver</a>
+</header>
+
+<main>
+  <div class="conteneur accueil">
+    <div>
+      <h1>Coupe, couleur et soin, <em>réservés en un instant.</em></h1>
+      <p>Salon de coiffure femme, homme et enfant, du mardi au samedi. Choisissez votre prestation et votre heure, on s'occupe du reste.</p>
+      <div class="actions">
+        <a class="bouton" href="#reserver">Prendre rendez-vous</a>
+        <button class="bouton clair" type="button" data-demo="Sur votre site, ce bouton appelle directement le salon.">Appeler le salon</button>
+      </div>
+    </div>
+    <div class="miroir" aria-label="État du salon">
+      <span class="etat" id="etat"><i></i><span>…</span></span>
+      <small>Mardi au samedi</small>
+    </div>
+  </div>
+
+  <section id="prestations" aria-labelledby="t-presta">
+    <div class="conteneur">
+      <h2 id="t-presta">Les <em>prestations</em></h2>
+      <p class="intro">Prix pour cheveux mi-longs. Shampoing et coiffage compris.</p>
+      <div class="carte" id="carte"></div>
+    </div>
+  </section>
+
+  <section class="reserver" id="reserver" aria-labelledby="t-resa">
+    <div class="conteneur">
+      <h2 id="t-resa">Prendre <em style="color:#F3D6DC">rendez-vous</em></h2>
+      <p class="intro">Vous recevez une confirmation tout de suite, puis un rappel la veille.</p>
+      <div class="boite" id="boite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-infos">
+    <div class="conteneur infos">
+      <div>
+        <h2 id="t-infos">Horaires</h2>
+        <table id="horaires"></table>
+        <div class="contacts">
+          <button class="bouton clair petit" type="button" data-demo="Sur votre site, ce bouton appelle directement le salon.">Appeler</button>
+          <button class="bouton clair petit" type="button" data-demo="Sur votre site, ce bouton ouvre une conversation WhatsApp avec le salon.">WhatsApp</button>
+          <button class="bouton clair petit" type="button" data-demo="Sur votre site, ce bouton ouvre votre page Instagram.">Instagram</button>
+        </div>
+      </div>
+      <div>
+        <h2>Venir au salon</h2>
+        <div class="plan"><span>Ici s'affiche le plan Google Maps de votre salon, avec l'itinéraire.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <span>Atelier Lou, salon imaginaire</span>
+    <span>Site créé par <a href="../../">Devanio</a> · <a href="gerant.html">Espace du salon</a></span>
+  </div>
+</footer>
+
+<div class="notif" id="notif" role="status" aria-live="polite"></div>
+
+<script src="donnees.js"></script>
+<script>
+(function () {
+  const L = window.Lou;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const euros = n => (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')) + ' €';
+  const duree = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+
+  // état ouvert / fermé
+  const e = L.etatDuSalon(); const el = $('#etat');
+  el.classList.toggle('ferme', !e.ouvert); el.querySelector('span').textContent = e.texte;
+
+  // carte des prestations
+  const ps = L.prestations(); const groupes = [...new Set(ps.map(p => p.groupe))];
+  $('#carte').innerHTML = groupes.map(g => '<div><h3>' + g + '</h3>' + ps.filter(p => p.groupe === g).map(p =>
+    '<div class="presta"><b>' + esc(p.nom) + '</b><span class="prix">' + euros(p.prix) + '</span><small>' + duree(p.duree) + '</small>' +
+    '<button type="button" data-choisir="' + p.id + '">Choisir</button></div>').join('') + '</div>').join('');
+
+  // horaires
+  const ordre = [2, 3, 4, 5, 6, 0, 1]; const auj = new Date().getDay();
+  $('#horaires').innerHTML = ordre.map(j => { const h = L.HORAIRES[j];
+    return '<tr' + (j === auj ? ' class="aujourdhui"' : '') + '><td>' + L.JOURS[j][0].toUpperCase() + L.JOURS[j].slice(1) + '</td><td>' +
+      (h ? L.enHeure(L.enMinutes(h[0])) + ' – ' + L.enHeure(L.enMinutes(h[1])) : 'Fermé') + '</td></tr>'; }).join('');
+
+  // réservation
+  const etat = { presta: null, cle: null, heure: null, liste: false };
+  function rendre() {
+    const p = ps.find(x => x.id === etat.presta);
+    const jours = L.joursOuverts(12);
+    let h = '';
+    if (p && !etat.liste) {
+      h += '<div class="etape"><div class="etape-titre">1. La prestation<button type="button" class="changer" data-changer>Changer</button></div><div class="choix"><span class="puce" aria-pressed="true">' + esc(p.nom) + '<small>' + duree(p.duree) + ' · ' + euros(p.prix) + '</small></span></div></div>';
+    } else {
+      h += '<div class="etape"><div class="etape-titre">1. La prestation</div><div class="choix">' +
+        ps.map(x => '<button type="button" class="puce" data-presta="' + x.id + '" aria-pressed="' + (x.id === etat.presta) + '">' + esc(x.nom) + '<small>' + duree(x.duree) + ' · ' + euros(x.prix) + '</small></button>').join('') + '</div></div>';
+    }
+    h += '<div class="etape' + (p ? '' : ' inactive') + '"><div class="etape-titre">2. Le jour' + (etat.cle ? '<span>' + L.dateLongue(L.depuisCle(etat.cle)) + '</span>' : '') + '</div><div class="choix jours">' +
+      jours.map(d => { const k = L.cleDate(d); return '<button type="button" class="puce" data-jour="' + k + '" aria-pressed="' + (k === etat.cle) + '"><small>' + L.JOURS[d.getDay()].slice(0, 3) + '.</small><b>' + d.getDate() + '</b><small>' + L.MOIS_COURTS[d.getMonth()] + '</small></button>'; }).join('') + '</div></div>';
+    let libres = [];
+    if (p && etat.cle) libres = L.creneauxLibres(etat.cle, p.duree);
+    h += '<div class="etape' + (p && etat.cle ? '' : ' inactive') + '"><div class="etape-titre">3. L’heure' + (etat.heure != null ? '<span>' + L.enHeure(etat.heure) + '</span>' : '') + '</div>' +
+      (p && etat.cle && !libres.length ? '<p class="vide">Plus de place ce jour-là. Choisissez un autre jour.</p>' : '<div class="choix heures">' +
+      libres.map(t => '<button type="button" class="puce" data-heure="' + t + '" aria-pressed="' + (t === etat.heure) + '">' + L.enHeure(t) + '</button>').join('') + '</div>') + '</div>';
+    h += '<div class="etape' + (etat.heure != null ? '' : ' inactive') + '"><div class="etape-titre">4. Vos coordonnées</div>' +
+      '<form id="form" novalidate><div class="recap">' + (p && etat.cle && etat.heure != null ? esc(p.nom) + ', ' + L.dateLongue(L.depuisCle(etat.cle)) + ' à ' + L.enHeure(etat.heure) + ' · ' + euros(p.prix) : '') + '</div>' +
+      '<label>Votre prénom<input name="prenom" autocomplete="off" required maxlength="30" placeholder="Par exemple Sarah"></label>' +
+      '<p class="note">Démonstration : rien n’est envoyé, le rendez-vous reste sur votre téléphone. Sur votre vrai site, le client donne aussi son numéro pour recevoir la confirmation et le rappel.</p>' +
+      '<button class="bouton" type="submit">Confirmer le rendez-vous</button></form></div>';
+    $('#boite').innerHTML = h;
+  }
+  function confirmer(r) {
+    const p = ps.find(x => x.id === r.presta);
+    $('#boite').innerHTML = '<div class="confirme"><div class="coche" aria-hidden="true">✓</div><h3>C’est réservé, ' + esc(r.prenom) + ' !</h3>' +
+      '<p>' + esc(p.nom) + ', ' + L.dateLongue(L.depuisCle(r.cle)) + ' à ' + L.enHeure(r.debut) + '.<br>Sur votre vrai site, le client reçoit maintenant un SMS de confirmation, puis un rappel la veille.</p>' +
+      '<div class="actions"><a class="bouton" href="gerant.html">Voir l’espace du salon</a><button class="bouton clair" type="button" id="encore">Réserver un autre rendez-vous</button></div></div>';
+    $('#boite').scrollIntoView({ block: 'center' });
+    notifier('<i>L</i><div><small>Atelier Lou · à l’instant</small><b>Nouveau rendez-vous</b><p>' + esc(r.prenom) + ', ' + L.dateLongue(L.depuisCle(r.cle)) + ' à ' + L.enHeure(r.debut) + '</p><a href="gerant.html">Ouvrir l’espace du salon</a></div><button type="button" aria-label="Fermer">×</button>', 9000);
+  }
+  let minuteur;
+  function notifier(html, ms) {
+    const n = $('#notif'); n.innerHTML = html; requestAnimationFrame(() => n.classList.add('visible'));
+    clearTimeout(minuteur); minuteur = setTimeout(() => n.classList.remove('visible'), ms || 4500);
+    const b = n.querySelector('button'); if (b) b.onclick = () => n.classList.remove('visible');
+  }
+
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.demo) { notifier('<i>i</i><div><b>Démonstration</b><p>' + esc(b.dataset.demo) + '</p></div><button type="button" aria-label="Fermer">×</button>'); return; }
+    if (b.dataset.choisir) { etat.presta = b.dataset.choisir; etat.heure = null; etat.liste = false; rendre(); $('#reserver').scrollIntoView(); return; }
+    if (b.dataset.presta) { etat.presta = b.dataset.presta; etat.heure = null; etat.liste = false; rendre(); $('#boite').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (b.hasAttribute('data-changer')) { etat.liste = true; rendre(); return; }
+    if (b.dataset.jour) { etat.cle = b.dataset.jour; etat.heure = null; rendre(); return; }
+    if (b.dataset.heure) { etat.heure = Number(b.dataset.heure); rendre(); const i = document.querySelector('#form input'); if (i) i.focus({ preventScroll: true }); document.querySelector('#form').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (b.id === 'encore') { etat.presta = etat.cle = null; etat.heure = null; rendre(); }
+  });
+  document.addEventListener('submit', ev => {
+    ev.preventDefault(); const f = ev.target; const prenom = f.prenom.value.trim();
+    if (!prenom) { f.prenom.focus(); f.prenom.setCustomValidity('Indiquez votre prénom'); f.prenom.reportValidity(); f.prenom.setCustomValidity(''); return; }
+    const r = L.ajouterRdv({ cle: etat.cle, debut: etat.heure, presta: etat.presta, prenom });
+    etat.presta = etat.cle = null; etat.heure = null; confirmer(r);
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>

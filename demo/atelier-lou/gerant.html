@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace du salon · Atelier Lou (démonstration)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A2F2A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 64V30a24 24 0 0 1 48 0v34z' fill='%237D4E57'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Fraunces";src:url("polices/fraunces-italique.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Bricolage";src:url("../../polices/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--prune:#7D4E57;--creme:#FBF6EE;--encre:#3A2F2A;--doux:#7A6A62;--trait:#E6D8CC;--blanc:#FFFDF9;--vert:#2E7D50}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Bricolage",system-ui,sans-serif;background:#F4EEE6;color:var(--encre);font-size:1rem;line-height:1.5;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--prune);outline-offset:2px;border-radius:6px}
+.demo{background:#FFC83D;color:#111827;font-size:.85rem;text-align:center;padding:.5rem 1rem;line-height:1.4}
+.demo a{font-weight:650;color:inherit}
+header{background:var(--encre);color:var(--creme)}
+header .c{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;gap:1rem}
+header b{font-family:"Fraunces",serif;font-style:italic;font-weight:500;font-size:1.4rem}
+header span{font-size:.85rem;color:#CDBFB6}
+header a{color:#fff;font-size:.9rem;font-weight:600}
+.c{width:min(100% - 2rem,46rem);margin-inline:auto}
+nav{display:flex;gap:.3rem;background:var(--blanc);border-radius:999px;padding:.3rem;margin:1.2rem 0}
+nav button{flex:1;border:0;background:none;border-radius:999px;padding:.6rem .5rem;font-weight:600;color:var(--doux)}
+nav button[aria-selected="true"]{background:var(--prune);color:#fff}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.chiffre{background:var(--blanc);border-radius:1rem;padding:.8rem .9rem}
+.chiffre b{display:block;font-size:1.5rem;font-weight:750;font-stretch:80%;line-height:1.1}
+.chiffre span{font-size:.8rem;color:var(--doux)}
+.jours{display:flex;gap:.4rem;overflow-x:auto;margin:1.2rem 0 .8rem;padding-bottom:.3rem}
+.jours button{flex:none;border:1.5px solid var(--trait);background:var(--blanc);border-radius:.9rem;padding:.45rem .7rem;text-align:center;min-width:4rem;line-height:1.2}
+.jours button small{display:block;font-size:.72rem;color:var(--doux)}
+.jours button b{font-size:1.15rem}
+.jours button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+.jours button[aria-pressed="true"] small{color:#CDBFB6}
+.jours button .point{display:block;width:.4rem;height:.4rem;border-radius:50%;background:var(--prune);margin:.25rem auto 0}
+h2{font-size:1.1rem;margin:.4rem 0 .6rem}
+.rdv{display:grid;grid-template-columns:4.2rem 1fr auto;gap:.8rem;align-items:center;background:var(--blanc);border-radius:1rem;padding:.8rem .9rem;margin-bottom:.5rem;border-left:4px solid var(--trait)}
+.rdv.nouveau{border-left-color:var(--prune)}
+.rdv time{font-weight:750;font-size:1.05rem}
+.rdv time small{display:block;font-weight:500;font-size:.75rem;color:var(--doux)}
+.rdv b{display:block}
+.rdv span{font-size:.88rem;color:var(--doux)}
+.rdv .badge{display:inline-block;background:var(--prune);color:#fff;font-size:.72rem;font-weight:650;border-radius:999px;padding:.05rem .5rem;margin-left:.3rem;vertical-align:1px}
+.rdv button{border:1.5px solid var(--trait);background:none;border-radius:999px;padding:.35rem .75rem;font-size:.85rem;font-weight:600}
+.rdv button:hover{border-color:#C9564B;color:#C9564B}
+.vide{background:var(--blanc);border-radius:1rem;padding:1.2rem;color:var(--doux);text-align:center}
+.prix-ligne{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--blanc);border-radius:1rem;padding:.7rem .9rem;margin-bottom:.5rem}
+.prix-ligne label{flex:1;font-weight:600;font-size:.95rem}
+.prix-ligne label small{display:block;font-weight:500;color:var(--doux);font-size:.8rem}
+.prix-ligne input{width:5.5rem;text-align:right;border:1.5px solid var(--trait);border-radius:.7rem;padding:.45rem .6rem;background:var(--creme)}
+.aide{font-size:.88rem;color:var(--doux);margin:.2rem 0 1rem}
+.lien{background:none;border:0;color:var(--prune);font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:.4rem 0}
+.horaire{display:flex;justify-content:space-between;background:var(--blanc);border-radius:1rem;padding:.75rem .9rem;margin-bottom:.5rem}
+.horaire span:last-child{color:var(--doux)}
+.toast{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,160%);background:var(--encre);color:#fff;border-radius:.9rem;padding:.7rem 1rem;font-size:.92rem;transition:transform .35s;z-index:10;width:max-content;max-width:calc(100% - 2rem)}
+.toast.visible{transform:translate(-50%,0)}
+main{padding-bottom:3rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Démonstration de l'espace du salon. Sur votre vrai site, il est protégé par un mot de passe. <a href="../../">Retour à Devanio</a></div>
+<header><div class="c"><div><b>Atelier Lou</b><br><span>Espace du salon</span></div><a href="index.html">Voir le site</a></div></header>
+
+<main class="c">
+  <nav role="tablist" aria-label="Rubriques">
+    <button role="tab" aria-selected="true" data-onglet="agenda">Agenda</button>
+    <button role="tab" aria-selected="false" data-onglet="prix">Prix</button>
+    <button role="tab" aria-selected="false" data-onglet="horaires">Horaires</button>
+  </nav>
+
+  <section id="agenda">
+    <div class="chiffres" id="chiffres"></div>
+    <div class="jours" id="jours"></div>
+    <h2 id="titre-jour"></h2>
+    <div id="liste"></div>
+  </section>
+
+  <section id="prix" hidden>
+    <p class="aide">Changez un prix ici : il change tout de suite sur le site. Essayez, puis ouvrez le site.</p>
+    <div id="liste-prix"></div>
+    <button class="lien" type="button" id="remettre">Remettre les prix d'origine</button>
+  </section>
+
+  <section id="horaires" hidden>
+    <p class="aide">Vos horaires d'ouverture. Les clients ne peuvent réserver que sur ces créneaux. Sur votre vrai site, vous pouvez aussi fermer un jour pour congés.</p>
+    <div id="liste-horaires"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="donnees.js"></script>
+<script>
+(function () {
+  const L = window.Lou; const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let ps = L.prestations(); const nomDe = id => (ps.find(p => p.id === id) || {}).nom || '';
+  const prixDe = id => (ps.find(p => p.id === id) || {}).prix || 0;
+  const jours = L.joursOuverts(12); const mes = L.mesRdv();
+  // Ouvre sur le jour du dernier rendez-vous pris, sinon le premier jour ouvert.
+  const dernier = mes.slice().sort((a, b) => b.cree - a.cree)[0];
+  let jour = dernier && jours.some(d => L.cleDate(d) === dernier.cle) ? dernier.cle : L.cleDate(jours[0]);
+  let minuteur;
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('visible'); clearTimeout(minuteur); minuteur = setTimeout(() => el.classList.remove('visible'), 3000); };
+
+  function chiffres() {
+    const semaine = jours.slice(0, 5).map(d => L.rdvDuJour(L.cleDate(d))).flat();
+    const ca = semaine.reduce((s, r) => s + prixDe(r.presta), 0);
+    const nouveaux = L.mesRdv().length;
+    $('#chiffres').innerHTML =
+      '<div class="chiffre"><b>' + semaine.length + '</b><span>rendez-vous sur 5 jours</span></div>' +
+      '<div class="chiffre"><b>' + ca.toLocaleString('fr-FR') + ' €</b><span>prévus sur 5 jours</span></div>' +
+      '<div class="chiffre"><b>' + nouveaux + '</b><span>pris par vous sur le site</span></div>';
+  }
+  function agenda() {
+    chiffres();
+    $('#jours').innerHTML = jours.map(d => { const k = L.cleDate(d); const n = L.mesRdv().some(r => r.cle === k);
+      return '<button type="button" data-jour="' + k + '" aria-pressed="' + (k === jour) + '"><small>' + L.JOURS[d.getDay()].slice(0, 3) + '.</small><b>' + d.getDate() + '</b>' + (n ? '<span class="point" aria-label="nouveau rendez-vous"></span>' : '') + '</button>'; }).join('');
+    const liste = L.rdvDuJour(jour);
+    $('#titre-jour').textContent = L.dateLongue(L.depuisCle(jour)).replace(/^./, c => c.toUpperCase()) + ' · ' + liste.length + ' rendez-vous';
+    $('#liste').innerHTML = liste.length ? liste.map(r => {
+      const fin = r.debut + L.dureeDe(r.presta);
+      return '<div class="rdv' + (r.exemple ? '' : ' nouveau') + '"><time>' + L.enHeure(r.debut) + '<small>→ ' + L.enHeure(fin) + '</small></time><div><b>' + esc(r.prenom) +
+        (r.exemple ? '' : '<span class="badge">Réservé sur le site</span>') + '</b><span>' + esc(nomDe(r.presta)) + ' · ' + prixDe(r.presta) + ' €</span></div>' +
+        '<button type="button" data-annuler="' + r.id + '">Annuler</button></div>'; }).join('') : '<div class="vide">Aucun rendez-vous ce jour-là.</div>';
+    const sel = document.querySelector('.jours [aria-pressed="true"]'); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  function prix() {
+    ps = L.prestations();
+    $('#liste-prix').innerHTML = ps.map(p => '<div class="prix-ligne"><label for="p-' + p.id + '">' + esc(p.nom) + '<small>' + p.groupe + '</small></label><input id="p-' + p.id + '" data-prix="' + p.id + '" type="number" inputmode="decimal" min="0" max="999" step="1" value="' + p.prix + '"> €</div>').join('');
+  }
+  function horaires() {
+    $('#liste-horaires').innerHTML = [2, 3, 4, 5, 6, 0, 1].map(j => { const h = L.HORAIRES[j];
+      return '<div class="horaire"><span>' + L.JOURS[j][0].toUpperCase() + L.JOURS[j].slice(1) + '</span><span>' + (h ? L.enHeure(L.enMinutes(h[0])) + ' – ' + L.enHeure(L.enMinutes(h[1])) : 'Fermé') + '</span></div>'; }).join('');
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.onglet) {
+      document.querySelectorAll('[data-onglet]').forEach(x => x.setAttribute('aria-selected', x === b));
+      ['agenda', 'prix', 'horaires'].forEach(id => $('#' + id).hidden = id !== b.dataset.onglet);
+      if (b.dataset.onglet === 'agenda') agenda();
+      return;
+    }
+    if (b.dataset.jour) { jour = b.dataset.jour; agenda(); return; }
+    if (b.dataset.annuler) {
+      const r = L.rdvDuJour(jour).find(x => x.id === b.dataset.annuler);
+      if (r && confirm('Annuler le rendez-vous de ' + r.prenom + ' à ' + L.enHeure(r.debut) + ' ?')) {
+        L.annulerRdv(r.id); agenda(); toast('Rendez-vous annulé. Sur votre vrai site, ' + r.prenom + ' reçoit un SMS.');
+      }
+      return;
+    }
+    if (b.id === 'remettre') { L.remettrePrix(); prix(); toast('Prix d’origine remis.'); }
+  });
+  document.addEventListener('change', e => {
+    const i = e.target; if (!i.dataset.prix) return;
+    const v = Math.round(Number(i.value));
+    if (!(v >= 0 && v <= 999)) { i.value = prixDe(i.dataset.prix); return; }
+    L.changerPrix(i.dataset.prix, v); ps = L.prestations(); toast('Prix enregistré. Il est déjà à jour sur le site.');
+  });
+  agenda(); prix(); horaires();
+})();
+</script>
+</body>
+</html>
