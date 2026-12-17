@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davou6645-pixel.github.io/devanio/sitemap.xml

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devanio · Le site internet de votre commerce</title>
+<meta name="description" content="Création de site internet pour votre commerce : vitrine, tarifs, photos, fiche Google et réservation en ligne. Sans commission, le site est à vous.">
+<meta name="theme-color" content="#EEF2F7">
+<meta property="og:title" content="Devanio · Le site internet de votre commerce">
+<meta property="og:description" content="Le site de votre commerce, avec la réservation en ligne si vous le voulez. Sans commission, et il est à vous.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://davou6645-pixel.github.io/devanio/">
+<meta property="og:url" content="https://davou6645-pixel.github.io/devanio/">
+<meta property="og:image" content="https://davou6645-pixel.github.io/devanio/apercu-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devanio : votre commerce, ouvert même quand vous êtes fermé.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Devanio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icone.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Devanio", "url": "https://davou6645-pixel.github.io/devanio/", "image": "https://davou6645-pixel.github.io/devanio/apercu-partage.png", "logo": "https://davou6645-pixel.github.io/devanio/icone.png", "description": "Création de sites internet pour les commerces : site vitrine, fiche Google et réservation en ligne, sans commission.", "telephone": "+33778796569", "priceRange": "490 € - 990 €", "areaServed": {"@type": "Country", "name": "France"}, "makesOffer": [{"@type": "Offer", "name": "Site vitrine", "price": "490", "priceCurrency": "EUR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "490", "priceCurrency": "EUR"}}, {"@type": "Offer", "name": "Site vitrine et réservation en ligne", "price": "990", "priceCurrency": "EUR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "990", "priceCurrency": "EUR"}}, {"@type": "Offer", "name": "Suivi mensuel du site", "price": "29", "priceCurrency": "EUR"}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFC83D'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%23111827'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage";src:url("polices/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{
+  --fond:#EEF2F7; --encre:#111827; --jaune:#FFC83D; --blanc:#FFFFFF; --doux:#5B6475; --trait:#D5DCE6;
+  --texte:#1F2937; --largeur:68rem;
+  /* repris par les sections suivantes */
+  --bleu:#111827; --ocre:#FFC83D; --or:#FFC83D; --laiton:#111827;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Bricolage",system-ui,sans-serif;font-optical-sizing:auto;color:var(--texte);background:var(--blanc);font-size:1.0625rem;line-height:1.6}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:4px}
+.conteneur{width:min(100% - 2.5rem,var(--largeur));margin-inline:auto}
+h1,h2,h3{color:var(--encre);line-height:1.06;font-weight:750;font-stretch:80%}
+h2{font-size:clamp(2rem,6.5vw,3.1rem);letter-spacing:-.01em;max-width:18ch}
+.intro{max-width:56ch;color:var(--doux);margin-top:1rem;font-size:1.1rem}
+section{padding-block:clamp(4rem,10vw,6.5rem)}
+
+/* ---------- l'entrée ---------- */
+.entree{background:var(--fond)}
+.marque{padding-top:1.4rem;font-weight:800;font-stretch:75%;font-size:1.7rem;letter-spacing:.01em;color:var(--encre);line-height:1}
+.vitrine{display:grid;gap:3rem;align-items:center;padding:clamp(2.2rem,6vw,4rem) 0 clamp(3.5rem,8vw,5.5rem)}
+@media (min-width:880px){.vitrine{grid-template-columns:1.1fr .9fr;gap:3.5rem}}
+h1{font-size:clamp(2.5rem,8vw,4.4rem);font-stretch:76%;letter-spacing:-.015em;max-width:14ch}
+.vitrine p{margin-top:1.2rem;max-width:44ch;font-size:1.13rem;color:#374151}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:2rem}
+.bouton{display:inline-flex;align-items:center;gap:.6rem;background:var(--encre);color:var(--blanc);text-decoration:none;font-weight:650;
+  padding:1rem 1.5rem;border-radius:999px;transition:transform .15s}
+.bouton:hover{transform:translateY(-2px)}
+.bouton svg{width:1.25rem;height:1.25rem;flex:none}
+.lien{font-weight:600;color:var(--encre);text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--jaune)}
+
+/* le panneau « Ouvert » accroché au-dessus de l'exemple */
+.fenetre{justify-self:center;position:relative;width:min(100%,19rem);padding-top:7.2rem}
+.panneau{position:absolute;top:0;left:50%;width:11.5rem;margin-left:-5.75rem;transform-origin:50% 0;animation:balancer 2.4s cubic-bezier(.3,.6,.3,1) .2s both;z-index:2}
+.panneau-ficelle{display:block;width:100%;height:2.6rem}
+.panneau-plaque{margin-top:-.35rem;background:var(--jaune);color:var(--encre);border-radius:.7rem;padding:.55rem .6rem .6rem;text-align:center;
+  box-shadow:0 10px 18px -8px rgba(17,24,39,.45);border:2.5px solid var(--encre)}
+.panneau-plaque b{display:block;font-size:2.3rem;font-weight:800;font-stretch:75%;line-height:1;letter-spacing:.01em}
+.panneau-plaque span{display:block;font-size:.78rem;font-weight:600;margin-top:.15rem}
+@keyframes balancer{0%{transform:rotate(-14deg)}30%{transform:rotate(8deg)}55%{transform:rotate(-4deg)}78%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+.fenetre-cadre{background:var(--encre);border-radius:2.4rem;padding:.65rem;box-shadow:0 30px 50px -22px rgba(17,24,39,.55)}
+.ecran{background:#FBF6EE;border-radius:1.85rem;overflow:hidden;font-size:.78rem;line-height:1.35;color:#3a2f2a}
+.ecran-haut{background:#7D4E57;color:#FBF6EE;padding:1.5rem 1.1rem 1.1rem}
+.ecran-haut b{display:block;font-size:1.35rem;font-stretch:80%;letter-spacing:.01em}
+.ecran-corps{padding:1rem 1.1rem 1.2rem}
+.ecran-titre{font-weight:700;font-size:.9rem;color:#3a2f2a}
+.ligne-prix{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid #EADFD3}
+.jours,.heures{display:flex;gap:.35rem;margin-top:.55rem;flex-wrap:wrap}
+.jours span{flex:1;text-align:center;border:1px solid #D9C9BC;border-radius:.7rem;padding:.35rem 0;font-size:.7rem}
+.jours span.choisi,.heures span.choisi{background:#7D4E57;border-color:#7D4E57;color:#FBF6EE}
+.heures span{border:1px solid #D9C9BC;border-radius:999px;padding:.25rem .6rem;font-size:.72rem}
+.ecran-bouton{margin-top:.9rem;background:#7D4E57;color:#FBF6EE;text-align:center;border-radius:999px;padding:.6rem;font-weight:650}
+.fenetre-legende{margin-top:1rem;text-align:center;font-size:.85rem;color:var(--doux)}
+.notif{position:absolute;left:-1.2rem;right:1.2rem;top:58%;background:var(--blanc);border-radius:1rem;padding:.7rem .85rem;z-index:3;
+  box-shadow:0 14px 30px -8px rgba(17,24,39,.45);font-size:.78rem;display:flex;gap:.65rem;align-items:center;
+  animation:arriver .6s cubic-bezier(.2,.8,.2,1) 2.2s both}
+.notif i{flex:none;width:2rem;height:2rem;border-radius:.55rem;background:var(--jaune);border:2px solid var(--encre);display:grid;place-items:center;color:var(--encre);font-style:normal;font-weight:800}
+.notif b{display:block;color:var(--encre)}
+@keyframes arriver{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (max-width:420px){.notif{left:-.4rem;right:.4rem}}
+
+/* ---------- ce que fait le site ---------- */
+.atouts{display:grid;gap:1.6rem 3rem;margin-top:2.8rem}
+@media (min-width:760px){.atouts{grid-template-columns:1fr 1fr}}
+.atout{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:start}
+.atout svg{width:2.6rem;height:2.6rem;color:var(--encre)}
+.atout h3{font-size:1.2rem;font-stretch:90%;font-weight:700}
+.atout p{color:var(--doux);margin-top:.2rem;max-width:46ch}
+.atout small{display:inline-block;margin-top:.45rem;font-size:.8rem;color:var(--encre);font-weight:600;background:var(--jaune);border-radius:999px;padding:.05rem .6rem}
+
+/* ---------- étiquettes de prix ---------- */
+.offres{background:var(--fond)}
+.etiquettes{display:grid;gap:1.6rem;margin-top:3rem;align-items:start}
+@media (min-width:900px){.etiquettes{grid-template-columns:repeat(3,1fr)}}
+.etiquette{position:relative;background:var(--blanc);color:var(--texte);padding:2.6rem 1.6rem 1.8rem;border-radius:0 0 .9rem .9rem;
+  clip-path:polygon(1.6rem 0,calc(100% - 1.6rem) 0,100% 1.6rem,100% 100%,0 100%,0 1.6rem);
+  filter:drop-shadow(0 1px 0 #C9D2DE)}
+.etiquette::before{content:"";position:absolute;top:.9rem;left:50%;width:.8rem;height:.8rem;margin-left:-.4rem;border-radius:50%;
+  background:var(--fond);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.etiquette h3{font-size:1.35rem;font-stretch:85%}
+.etiquette .pour{color:var(--doux);margin-top:.3rem;font-size:.98rem}
+.prix{margin-top:1.1rem;color:var(--encre);font-weight:800;font-stretch:75%;font-size:2.9rem;line-height:1}
+.prix span{font-size:1rem;font-weight:500;font-stretch:100%;color:var(--doux);margin-right:.35rem}
+.prix em{font-style:normal;font-size:1.2rem;font-weight:600}
+.etiquette ul{list-style:none;margin-top:1.3rem;border-top:2px dashed var(--trait);padding-top:1.1rem;display:grid;gap:.55rem}
+.etiquette li{padding-left:1.6rem;position:relative;font-size:.98rem}
+.etiquette li::before{content:"";position:absolute;left:0;top:.5em;width:.85rem;height:.45rem;border-left:2.5px solid var(--bleu);border-bottom:2.5px solid var(--bleu);transform:rotate(-45deg)}
+.etiquette.reservation{background:var(--jaune);color:var(--encre)}
+.etiquette.reservation .pour,.etiquette.reservation .prix span{color:#4B4320}
+.etiquette.reservation ul{border-top-color:rgba(17,24,39,.25)}
+.etiquette.reservation li::before{border-color:var(--encre)}
+.etiquette .demander{display:inline-block;margin-top:1.5rem;font-weight:650;text-underline-offset:4px;text-decoration-thickness:2px}
+.precisions{margin-top:2.2rem;max-width:62ch;color:var(--doux);font-size:.98rem;display:grid;gap:.35rem}
+
+/* ---------- étapes ---------- */
+.etapes{list-style:none;counter-reset:etape;margin-top:2.8rem;display:grid;gap:2rem}
+@media (min-width:860px){.etapes{grid-template-columns:repeat(4,1fr);gap:1.8rem}}
+.etapes li{counter-increment:etape}
+.etapes li::before{content:counter(etape);display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--jaune);font-weight:800;font-stretch:75%;font-size:1.6rem;line-height:1;color:var(--encre)}
+.etapes h3{margin-top:.6rem;font-size:1.15rem;font-stretch:90%}
+.etapes p{margin-top:.3rem;color:var(--doux)}
+
+/* ---------- questions ---------- */
+.questions{background:var(--blanc)}
+.liste-questions{margin-top:2.4rem;max-width:48rem;border-top:1px solid var(--trait)}
+details{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.15rem 0;font-weight:650;color:var(--encre);font-size:1.08rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--encre);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 1.2rem;color:var(--doux);max-width:60ch}
+
+/* ---------- contact ---------- */
+.contact{background:var(--encre);color:#D1D5DB;text-align:left}
+.contact h2{color:var(--blanc)}
+.contact .intro{color:#AEB5C2}
+.contact .bouton{background:var(--jaune);color:var(--encre)}
+.contact .telephone{display:inline-block;margin-top:1.2rem;color:var(--blanc);font-weight:600;text-underline-offset:4px}
+footer{background:var(--encre);border-top:1px solid #2A3345;color:#9CA3AF;font-size:.9rem;padding:2rem 0}
+footer .conteneur{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="entree">
+  <div class="conteneur"><p class="marque">Devanio</p></div>
+  <div class="conteneur vitrine">
+    <div>
+      <h1>Votre commerce, ouvert même quand vous êtes fermé.</h1>
+      <p>Devanio crée le site de votre commerce&nbsp;: vos prestations, vos prix, vos photos et, si vous le voulez, la réservation en ligne. Sans commission sur vos rendez-vous, et le site est à vous.</p>
+      <div class="actions">
+        <a class="bouton" href="https://wa.me/33778796569?text=Bonjour%20Devanio%2C%20je%20voudrais%20un%20devis%20pour%20le%20site%20de%20mon%20commerce." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+          Demander un devis sur WhatsApp
+        </a>
+        <a class="lien" href="#offres">Voir les offres et les prix</a>
+      </div>
+    </div>
+
+    <figure class="fenetre">
+      <div class="panneau" aria-hidden="true">
+        <svg class="panneau-ficelle" viewBox="0 0 184 42" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"><circle cx="92" cy="5" r="4" fill="#111827"/><path d="M92 5 24 40M92 5l68 35"/></svg>
+        <div class="panneau-plaque"><b>Ouvert</b><span>Réservations 24 h/24</span></div>
+      </div>
+      <div class="fenetre-cadre">
+        <div class="ecran" aria-hidden="true">
+          <div class="ecran-haut"><b>Atelier Lou</b>Coiffure et couleur</div>
+          <div class="ecran-corps">
+            <div class="ecran-titre">Prestations</div>
+            <div class="ligne-prix"><span>Coupe et brushing</span><span>38 €</span></div>
+            <div class="ligne-prix"><span>Couleur</span><span>55 €</span></div>
+            <div class="ecran-titre" style="margin-top:.9rem">Choisissez un jour</div>
+            <div class="jours"><span>Mar<br>12</span><span class="choisi">Mer<br>13</span><span>Jeu<br>14</span><span>Ven<br>15</span></div>
+            <div class="heures"><span>10h00</span><span class="choisi">11h30</span><span>14h00</span><span>16h30</span></div>
+            <div class="ecran-bouton">Réserver</div>
+          </div>
+        </div>
+      </div>
+      <div class="notif" aria-hidden="true"><i>L</i><span><b>Nouveau rendez-vous</b>Sarah, mercredi 13 à 11h30</span></div>
+      <figcaption class="fenetre-legende">Exemple de site avec réservation, pour un commerce imaginaire</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="titre-atouts">
+    <div class="conteneur">
+      <h2 id="titre-atouts">Un site qui travaille pour vous, même boutique fermée</h2>
+      <div class="atouts">
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="3.5"/><path d="M18 31h4"/></svg>
+          <div><h3>Pensé pour le téléphone</h3><p>Vos clients vous cherchent depuis leur téléphone. Le site y est clair, rapide et agréable.</p></div>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36s11-10.2 11-19a11 11 0 0 0-22 0c0 8.8 11 19 11 19Z"/><circle cx="20" cy="17" r="4"/></svg>
+          <div><h3>Visible sur Google</h3><p>Nous préparons le site pour Google et nous créons ou complétons votre fiche sur Google Maps.</p></div>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="3"/><path d="M5 16h30M13 4v7M27 4v7M14 25l4 4 8-8"/></svg>
+          <div><h3>Réservation à toute heure</h3><p>Vos clients réservent seuls, sur les créneaux que vous ouvrez. Ils reçoivent une confirmation et un rappel la veille.</p><small>Offre vitrine et réservation</small></div>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a9 9 0 0 1 18 0c0 9 4 11 4 11H7s4-2 4-11ZM17 33a3.2 3.2 0 0 0 6 0"/></svg>
+          <div><h3>Prévenu à chaque rendez-vous</h3><p>Une notification arrive sur votre téléphone à chaque réservation, déplacement ou annulation.</p><small>Offre vitrine et réservation</small></div>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 33V20M20 33V8M32 33V15"/><path d="M4 33h32"/></svg>
+          <div><h3>Vous gardez la main</h3><p>Depuis votre téléphone, vous gérez vos rendez-vous, vos prix, vos horaires et vos jours de fermeture.</p><small>Offre vitrine et réservation</small></div>
+        </div>
+        <div class="atout">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 20 7l13 11v15H7Z"/><path d="M16 33v-9h8v9"/></svg>
+          <div><h3>Le site est à vous</h3><p>Pas de commission sur vos rendez-vous et pas d'abonnement obligatoire. Le site et le nom de domaine sont à votre nom.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offres" id="offres" aria-labelledby="titre-offres">
+    <div class="conteneur">
+      <h2 id="titre-offres">Les offres</h2>
+      <p class="intro">Le prix exact dépend de votre projet. Vous le connaissez avant de vous engager, avec un devis gratuit.</p>
+      <div class="etiquettes">
+        <article class="etiquette">
+          <h3>Vitrine</h3>
+          <p class="pour">Pour être trouvé et donner envie de venir.</p>
+          <p class="prix"><span>dès</span>490 €</p>
+          <ul>
+            <li>Un site à vos couleurs, avec votre logo</li>
+            <li>Prestations, prix, photos, horaires et zone</li>
+            <li>Boutons pour appeler et écrire sur WhatsApp</li>
+            <li>Fiche Google créée ou complétée</li>
+            <li>Mentions légales et politique de confidentialité</li>
+          </ul>
+          <a class="demander" href="https://wa.me/33778796569?text=Bonjour%20Devanio%2C%20je%20voudrais%20un%20devis%20pour%20un%20site%20vitrine." target="_blank" rel="noopener">Demander un devis vitrine</a>
+        </article>
+        <article class="etiquette reservation">
+          <h3>Vitrine et réservation</h3>
+          <p class="pour">Pour remplir votre agenda sans décrocher le téléphone.</p>
+          <p class="prix"><span>dès</span>990 €</p>
+          <ul>
+            <li>Tout ce que contient l'offre vitrine</li>
+            <li>Réservation en ligne sur vos créneaux</li>
+            <li>Confirmation et rappel la veille pour vos clients</li>
+            <li>Votre espace pour gérer rendez-vous, prix et horaires</li>
+            <li>Notification sur votre téléphone à chaque réservation</li>
+            <li>Fiches clients, carte de fidélité et relances par SMS</li>
+          </ul>
+          <a class="demander" href="https://wa.me/33778796569?text=Bonjour%20Devanio%2C%20je%20voudrais%20un%20devis%20pour%20un%20site%20avec%20r%C3%A9servation%20en%20ligne." target="_blank" rel="noopener">Demander un devis avec réservation</a>
+        </article>
+        <article class="etiquette">
+          <h3>Suivi</h3>
+          <p class="pour">Facultatif, pour ne plus vous occuper de rien.</p>
+          <p class="prix"><span>dès</span>29 €<em> par mois</em></p>
+          <ul>
+            <li>Vos changements de textes, prix et photos</li>
+            <li>Mises à jour et vérifications régulières</li>
+            <li>Aide sur WhatsApp</li>
+          </ul>
+          <a class="demander" href="https://wa.me/33778796569?text=Bonjour%20Devanio%2C%20je%20voudrais%20en%20savoir%20plus%20sur%20le%20suivi%20de%20mon%20site." target="_blank" rel="noopener">Poser une question sur le suivi</a>
+        </article>
+      </div>
+      <div class="precisions">
+        <p>Le nom de domaine, par exemple votre-commerce.fr, coûte en général 10 à 15 € par an. Il est à votre nom.</p>
+        <p>Prestations réservées aux professionnels. TVA non applicable, article 293 B du CGI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-etapes">
+    <div class="conteneur">
+      <h2 id="titre-etapes">Comment ça se passe</h2>
+      <ol class="etapes">
+        <li><h3>Vous nous écrivez</h3><p>Sur WhatsApp&nbsp;: votre commerce, ce que vous proposez et ce que vous attendez du site.</p></li>
+        <li><h3>Vous recevez un devis</h3><p>Gratuit et détaillé&nbsp;: ce qui est compris, le prix et le délai.</p></li>
+        <li><h3>Nous créons le site</h3><p>Avec vos textes et vos photos. Vous le relisez et demandez vos retouches avant la mise en ligne.</p></li>
+        <li><h3>Il est en ligne</h3><p>Votre fiche Google est prête et nous vous montrons comment vous servir de votre espace.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="questions" aria-labelledby="titre-questions">
+    <div class="conteneur">
+      <h2 id="titre-questions">Vos questions</h2>
+      <div class="liste-questions">
+        <details><summary>Pour quels commerces&nbsp;?</summary><p>Ongleries, coiffeurs, barbiers, esthéticiennes, artisans, restaurants, coachs… La réservation en ligne est surtout utile aux métiers qui travaillent sur rendez-vous.</p></details>
+        <details><summary>Faut-il payer tous les mois&nbsp;?</summary><p>Non. Vous payez le site une fois, plus le nom de domaine chaque année. Le suivi mensuel est facultatif.</p></details>
+        <details><summary>Quelle différence avec une application de réservation&nbsp;?</summary><p>Vous ne payez ni commission ni abonnement pour vos rendez-vous. Le site porte votre nom et vos couleurs, et vos clients réservent directement chez vous.</p></details>
+        <details><summary>Le site m'appartient-il&nbsp;?</summary><p>Oui. Le site, le nom de domaine et les comptes sont à votre nom.</p></details>
+        <details><summary>Je n'ai pas de belles photos, c'est un problème&nbsp;?</summary><p>Non. Des photos prises avec votre téléphone suffisent souvent&nbsp;: nous vous disons lesquelles prendre et comment.</p></details>
+        <details><summary>Combien de temps faut-il&nbsp;?</summary><p>Le délai est indiqué sur le devis. Il dépend surtout du nombre de pages et du moment où nous recevons vos textes et vos photos.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="titre-contact">
+    <div class="conteneur">
+      <h2 id="titre-contact">Parlons de votre commerce</h2>
+      <p class="intro">Dites-nous ce que vous faites et ce que vous voulez. Le devis est gratuit et sans engagement.</p>
+      <div class="actions">
+        <a class="bouton" href="https://wa.me/33778796569?text=Bonjour%20Devanio%2C%20je%20voudrais%20un%20devis%20pour%20le%20site%20de%20mon%20commerce." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+          Demander un devis sur WhatsApp
+        </a>
+      </div>
+      <a class="telephone" href="tel:+33778796569">Ou appelez le 07 78 79 65 69</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <span>Devanio, le site internet de votre commerce</span>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </div>
+</footer>
+</body>
+</html>
