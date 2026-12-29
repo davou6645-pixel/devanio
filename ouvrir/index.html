@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ouvrir dans Safari</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;box-sizing:border-box;background:#FFC83D;color:#111827;font:18px/1.5 system-ui,sans-serif}h1{margin:0;font-size:32px;line-height:1.1}p{margin:0;max-width:34ch}button{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:10px;background:#111827;color:#fff;padding:0 18px}</style></head>
+<body><h1 id="t">Ouverture de ta page</h1><p id="p">Un instant.</p><button id="b" hidden>Ouvrir ma page</button>
+<script>
+// Le lien privé n'est pas écrit ici : il est après le # et le navigateur ne l'envoie pas au serveur.
+const id=location.hash.slice(1),ok=/^[A-Za-z0-9]{16,40}$/.test(id),$=i=>document.getElementById(i),va=()=>location.replace("https://claude.ai/artifact/"+id);
+if(ok){$("b").hidden=false;$("b").onclick=va;setTimeout(va,300);setTimeout(()=>{$("p").textContent="Si rien ne s'ouvre, appuie sur le bouton."},2500)}
+else{$("t").textContent="Lien incomplet";$("p").textContent="Copie le lien en entier, puis ouvre-le à nouveau."}
+</script></body></html>
