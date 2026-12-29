@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Page introuvable, Devanio</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Un ancien lien ou un lien abîmé vers la page privée est renvoyé au bon endroit.
+{let u=location.href;try{u=decodeURIComponent(u)}catch(e){}if(/\/(carnet|ouvrir)/i.test(u)&&!/\/devanio\/carnet\/$/.test(location.pathname)){const m=u.split("#").pop().match(/[\w-]{43}/);location.replace("/devanio/carnet/"+(m?"#"+m[0]:""))}}
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;box-sizing:border-box;background:#EEF2F7;color:#111827;font:18px/1.5 system-ui,sans-serif}h1{margin:0;font-size:32px;line-height:1.1}p{margin:0;max-width:36ch}a{display:inline-block;background:#111827;color:#fff;font-weight:700;padding:14px 18px;border-radius:10px;text-decoration:none;text-align:center}</style></head>
+<body><h1>Cette page n'existe pas</h1><p>L'adresse est peut-être incomplète.</p><a href="/devanio/">Voir le site Devanio</a></body></html>
